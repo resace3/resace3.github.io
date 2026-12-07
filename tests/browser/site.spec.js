@@ -98,12 +98,14 @@ test.afterEach(async ({ page }) => {
   expect(pageErrors.get(page)).toEqual([]);
 });
 
-test("home page renders the personal site", async ({ page }) => {
+test("home page renders the academic portfolio", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(/Nick Rezaee/);
   await expect(page.getByRole("link", { name: "Nick Rezaee home" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Software\s*Programmer/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI in Digital Health" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Publications" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Seeing the Signals", exact: true })).toHaveAttribute("href", "TIPS/");
   await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "New Projects", exact: true })).toHaveCount(0);
 });
 

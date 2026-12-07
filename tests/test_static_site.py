@@ -155,7 +155,7 @@ def test_page_transition_state_is_cleared_for_history_restores():
     assert 'document.body.classList.contains("page-transition-out")' in script
 
     for page_name in [
-        "index.html",
+        "engineering.html",
         "new-projects.html",
         "activity-health-demo.html",
         "business-simulation-cases.html",

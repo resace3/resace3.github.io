@@ -15,7 +15,6 @@ def test_static_pages_keep_personal_site_navigation(page_name):
     html = (ROOT / page_name).read_text(encoding="utf-8")
 
     assert "Nick Rezaee" in html
-    assert "New Projects" in html
     assert "Experience" in html
     assert "Skills" in html
     assert "Contact" in html
@@ -101,7 +100,7 @@ def test_onboarding_styles_use_spotlight_dot_without_card_triangle():
 
 
 def test_architecture_diagram_uses_capitalized_meds_label():
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (ROOT / "engineering.html").read_text(encoding="utf-8")
 
     assert ">Meds<" in html
     assert "VA EHR" not in html
