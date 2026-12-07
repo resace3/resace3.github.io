@@ -1,267 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seeing the Signals | Nick Rezaee</title>
-  <meta name="description" content="Seeing the Signals: An AI-Assisted Framework for Integrating Digital Phenotypes and Exploring Causal Pathways. Nick Rezaee and Chelsea Boccagno, Harvard T.H. Chan School of Public Health.">
-  <meta property="og:title" content="Seeing the Signals: An AI-Assisted Framework for Integrating Digital Phenotypes">
-  <meta property="og:description" content="Using Home Assistant and AI to bring phone, wearable, computer, smart-home and self-report data onto one shared timeline.">
-  <meta property="og:image" content="https://nickrezaee.com/TIPS/img/day-timeline.jpg">
-  <style>
-    :root {
-      --ink: #2e3563;
-      --ink-soft: #4a5180;
-      --text: #1f2333;
-      --muted: #5b6072;
-      --rule: #d9dcea;
-      --panel: #f4f5fb;
-      --accent: #2563eb;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      color: var(--text);
-      background: #fff;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-
-    /* Header */
-    header.hero {
-      padding: 56px 0 32px;
-      border-bottom: 3px solid var(--ink);
-    }
-    .eyebrow {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      font-weight: 600;
-      margin: 0 0 12px;
-    }
-    h1 {
-      font-size: clamp(1.8rem, 4.2vw, 2.9rem);
-      line-height: 1.15;
-      color: var(--ink);
-      margin: 0 0 20px;
-      letter-spacing: -0.01em;
-    }
-    .authors { font-size: 1.2rem; font-weight: 700; margin: 0; }
-    .affil { color: var(--muted); margin: 2px 0 24px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: 1.5px solid var(--ink);
-      color: var(--ink);
-    }
-    .btn.primary { background: var(--ink); color: #fff; }
-    .btn:hover { opacity: 0.88; }
-
-    /* Sections */
-    h2 {
-      font-family: var(--serif);
-      font-size: 1.75rem;
-      color: var(--ink);
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--rule);
-    }
-    section { padding: 44px 0 8px; }
-    ul.points { margin: 0; padding-left: 1.2em; }
-    ul.points li { margin: 0 0 8px; }
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px;
-    }
-
-    figure { margin: 18px 0 0; }
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid var(--rule);
-      box-shadow: 0 10px 30px rgba(46, 53, 99, 0.08);
-      background: var(--panel);
-    }
-    figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
-    .zoom { cursor: zoom-in; }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-    }
-    .scope { color: var(--muted); }
-
-    .note {
-      margin: 48px 0 0;
-      padding: 18px 22px;
-      background: var(--panel);
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    footer {
-      margin-top: 56px;
-      padding: 28px 0 40px;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0;
-      background: rgba(15, 18, 38, 0.88);
-      display: none; align-items: center; justify-content: center;
-      padding: 20px; z-index: 10; cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
-
-    @media (max-width: 860px) {
-      .intro-grid, .two-col { grid-template-columns: 1fr; gap: 8px; }
-      header.hero { padding-top: 36px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A two-minute TIPS scrollytelling experience about digital phenotyping and psychiatric care.">
+<title>TIPS 2026: Seeing the Signals: An AI-Assisted Framework for Integrating Digital Phenotypes and Exploring Causal Pathways</title>
+<link rel="stylesheet" href="style.css">
+<script src="story.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Research poster &middot; Interactive prototype</p>
-      <h1>Seeing the Signals: An AI-Assisted Framework for Integrating Digital Phenotypes and Exploring Causal Pathways</h1>
-      <p class="authors">Nick Rezaee, Chelsea Boccagno</p>
-      <p class="affil">Department of Epidemiology, Harvard T.H. Chan School of Public Health</p>
-      <div class="actions">
-        <a class="btn primary" href="#prototype">See the prototype</a>
-        <a class="btn" href="Seeing-the-Signals-Poster.pdf">Download poster (PDF)</a>
+<a class="skip" href="#story">Skip to story</a>
+<div class="sticky-header">
+<header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="brand-group">
+        <a class="portfolio-brand" href="/#top" aria-label="Nick Rezaee home">Nick Rezaee</a>
+        <a class="new-projects-badge" href="/new-projects.html">New Projects</a>
       </div>
-    </div>
+      <div class="nav-links">
+        <a href="/#experience">Experience</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </nav>
   </header>
+<header class="top">
+  <a class="brand" href="#evidence"><span aria-hidden="true">◈</span><span class="brand-title">TIPS 2026: Seeing the Signals: An AI-Assisted Framework for Integrating Digital Phenotypes and Exploring Causal Pathways</span></a>
 
-  <main class="wrap">
-    <section>
-      <div class="intro-grid">
-        <div>
-          <h2>Background</h2>
-          <ul class="points">
-            <li>Digital phenotypes are growing across phones, wearables, smart homes, and other sensors.</li>
-            <li>Data remain fragmented across platforms and sensors.</li>
-            <li>Integration is needed across data sources.</li>
-            <li>Analyses need to be streamlined across sources.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Objective</h2>
-          <ul class="points">
-            <li>Combine fragmented data into one database.</li>
-            <li>Create a clear interface for viewing the data.</li>
-            <li>Use AI to generate automated insights.</li>
-            <li>Show how patients, clinicians, and individuals can integrate digital phenotypes for AI analysis.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Methods</h2>
-          <ul class="points">
-            <li>Adapt smart-home software to integrate data.</li>
-            <li>Home Assistant: among GitHub's 10 most active open-source projects in 2025 (by contributors).</li>
-            <li>Use Claude Code (Opus 5.5) to generate insights.</li>
-            <li>Keep clinicians involved in reviewing AI output.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="prototype">
-      <h2>Interactive Prototype</h2>
-      <p>One day of integrated signals (activity, sleep, computer and phone use, mood, and location) on a single timeline, with AI-generated insights comparing mood against each signal.</p>
-      <figure>
-        <img class="zoom" src="img/day-timeline.jpg" width="2000" height="1454"
-             alt="Day Timeline showing activity, sleep duration, computer use, phone use, mood, home, at work and gym rows across 24 hours, with AI Insights scatter plots of mood versus sleep, activity, computer use and phone use.">
-        <figcaption>Day Timeline with AI Insights. Click the image to enlarge.</figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <h2>Data Infrastructure</h2>
-      <ul class="points">
-        <li>Repurpose open-source smart-home software for digital health.</li>
-        <li>Home Assistant can integrate a wide variety of digital phenotypes.</li>
-      </ul>
-      <figure>
-        <img class="zoom" src="img/data-infrastructure.jpg" width="2000" height="897"
-             alt="Diagram: phone, wearable, computer, home sensors and self-report data flow into Home Assistant, which places them on one shared timeline.">
-        <figcaption>Phone, wearable, computer, home-sensor and self-report data flow through Home Assistant onto one shared timeline.</figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <div class="two-col">
-        <div>
-          <h2>Results</h2>
-          <ul class="points">
-            <li>Home Assistant integrates data into one database.</li>
-            <li>The interface displays data clearly across multiple sensors.</li>
-            <li>AI insights appear automatically on screen.</li>
-            <li>An AI chatbox answers questions and displays descriptive and associative statistics.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Conclusions</h2>
-          <ul class="points">
-            <li>The framework could support clinical decisions and ongoing dialogue.</li>
-            <li>Home Assistant provides the software for integrating data.</li>
-            <li>AI could identify trends and associations across variables.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Evidence Scope</h2>
-      <ul class="points scope">
-        <li>The prototype uses the authors' data and synthetic data.</li>
-        <li>Analyses show associations, but do not establish causal effects.</li>
-        <li>Clinical usefulness and efficacy require further testing.</li>
-      </ul>
-    </section>
-
-    <p class="note">AI was used to create the diagrams.</p>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Nick Rezaee &middot; Harvard T.H. Chan School of Public Health</span>
-      <a href="/">nickrezaee.com</a>
-    </div>
-  </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
-  <script>
-    const box = document.getElementById('lightbox');
-    const big = box.querySelector('img');
-    document.querySelectorAll('img.zoom').forEach(img => {
-      img.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; box.classList.add('open'); });
-    });
-    box.addEventListener('click', () => box.classList.remove('open'));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
-  </script>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+</div>
+<main id="story">
+<section id="evidence" class="chapter" aria-labelledby="evidence-title">
+  <div class="copy">
+    <p class="eyebrow">TIPS · 01 / Research evidence</p>
+    <h1 id="evidence-title">Everyday signals can inform psychiatric monitoring.</h1>
+    <p>Wearables and phones can capture changes in sleep, activity, and daily routines between appointments. In a study of recurrent depression, less consistent Fitbit-measured sleep was associated with worse outcomes. Researchers have also studied smartphone and watch signals in bipolar disorder.</p>
+    <p class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/39038618/">Depression study ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12440259/">Bipolar disorder study ↗</a></p>
+  </div>
+  <figure class="art"><div class="panel diagram-1" role="img" aria-label="A smartwatch and phone beside a schematic trend."></div><figcaption>Wearables and phones capture signals between visits.</figcaption></figure>
+</section>
+<section id="streams" class="chapter" aria-labelledby="streams-title">
+  <div class="copy">
+    <p class="eyebrow">02 / Fragmented data</p>
+    <h2 id="streams-title">How do we get all those streams into one place?</h2>
+    <p>Sleep lives in a wearable app. Movement can live on a phone. Home sensors and journals have their own records. Comparing when things happened means bringing those sources together.</p>
+  </div>
+  <figure class="art"><div class="panel diagram-2" role="img" aria-label="Three devices with separate data streams."></div><figcaption>Each device records a different part of the day.</figcaption></figure>
+</section>
+<section id="combine" class="chapter" aria-labelledby="combine-title">
+  <div class="copy">
+    <p class="eyebrow">03 / Proposed infrastructure</p>
+    <h2 id="combine-title">Bring the streams together with Home Assistant.</h2>
+    <p>We propose adapting <strong>Home Assistant</strong>, open-source smart-home software, to collect compatible data streams in one place. A shared timeline lets us line up observations from different sources and see when they occurred.</p>
+    <p class="refs">
+      <a href="https://github.com/home-assistant/core">Home Assistant on GitHub ↗</a>
+      <a href="https://www.home-assistant.io/docs/">Home Assistant documentation ↗</a>
+    </p>
+  </div>
+  <figure class="art"><div class="panel diagram-3" role="img" aria-label="Several streams converge into a smart-home hub and a shared database."></div><figcaption>Different sources feed into one timeline.</figcaption></figure>
+</section>
+<section id="review" class="chapter" aria-labelledby="review-title">
+  <div class="copy">
+    <p class="eyebrow">04 / Review burden</p>
+    <h2 id="review-title">What do you do with 20+ signals?</h2>
+    <p>Putting the data together leaves a second problem. Reviewing each signal and comparing it with the others can take time a clinician may have little of before an appointment.</p>
+  </div>
+  <figure class="art"><div class="panel diagram-4" role="img" aria-label="A stack of signal traces illustrates the amount of data to review."></div><figcaption>Sleep, activity, location, mood, and other signals.</figcaption></figure>
+</section>
+<section id="agent" class="chapter" aria-labelledby="agent-title">
+  <div class="copy">
+    <p class="eyebrow">05 / Proposed AI workflow</p>
+    <h2 id="agent-title">AI can prepare an analysis before the visit</h2>
+    <p>An AI agent could review the streams ahead of time and summarize what changed, what moved together, and where data are missing. The clinician could skim a few plots before discussing the patterns with the patient.</p>
+  </div>
+  <figure class="art"><div class="panel diagram-5" role="img" aria-label="Data streams pass through an analysis step and emerge as a few plots."></div><figcaption>Many streams in. A few plots to review.</figcaption></figure>
+</section>
+<section id="pathways" class="chapter" aria-labelledby="pathways-title">
+  <div class="copy">
+    <p class="eyebrow">06 / Patient-specific hypotheses</p>
+    <h2 id="pathways-title">Use the plots to ask better questions.</h2>
+    <p>Did a change in sleep come before a shift in activity or mood? Aligned plots can help the clinician and patient explore possible pathways and decide what to investigate next.</p>
+    <p class="scope">The prototype uses author and synthetic data. Causal effects and clinical usefulness still require testing.</p>
+    <p class="refs"><a href="Seeing-the-Signals-Poster.pdf">Download the conference poster (PDF)</a></p>
+  </div>
+  <figure class="art"><div class="panel diagram-6" role="img" aria-label="Two illustrative trends sit beside a dotted three-node hypothesis."></div><figcaption>Illustrative plots and a hypothesis to investigate.</figcaption></figure>
+</section>
+</main>
+<nav class="chapters" aria-label="Story chapters">
+  <a href="#evidence" aria-label="Research evidence" aria-current="step"></a><a href="#streams" aria-label="Fragmented data"></a><a href="#combine" aria-label="Proposed infrastructure"></a><a href="#review" aria-label="Review burden"></a><a href="#agent" aria-label="Proposed AI workflow"></a><a href="#pathways" aria-label="Patient-specific hypotheses"></a>
+</nav>
+<footer><span>Nick Rezaee and Chelsea Boccagno · Harvard T.H. Chan School of Public Health</span><span>AI was used to create the diagrams.</span><a href="#evidence">Back to top ↑</a></footer>
 </body>
 </html>
