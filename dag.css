@@ -358,12 +358,6 @@
     font-size: 2.15rem;
   }
 
-  .dag-page .new-projects-badge {
-    min-height: 42px;
-    padding: 7px 14px;
-    font-size: 1.25rem;
-  }
-
   .dag-page .nav-links {
     justify-content: flex-start;
     width: 100%;

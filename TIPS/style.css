@@ -131,29 +131,6 @@ footer { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; justify-content: spa
   box-shadow: 0 0 24px rgba(37, 99, 235, 0.55);
 }
 
-.new-projects-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px 18px;
-  border: 1px solid rgba(37, 99, 235, 0.32);
-  border-radius: 999px;
-  color: var(--blue);
-  background: rgba(255, 255, 255, 0.84);
-  box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.07), 0 12px 28px rgba(37, 99, 235, 0.16);
-  font-size: 1.8rem;
-  font-weight: 950;
-  text-decoration: none;
-  white-space: nowrap;
-  animation: badgeBounce 1.55s ease-in-out infinite;
-}
-
-.new-projects-badge:hover {
-  color: #fff;
-  background: var(--blue);
-}
-
 .nav-links {
   display: flex;
   gap: 10px;
@@ -184,20 +161,9 @@ footer { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; justify-content: spa
   box-shadow: 0 14px 30px rgba(37, 99, 235, 0.12);
   transform: translateY(-2px);
 }
-@keyframes badgeBounce {
-  0%, 100% {
-    box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.07), 0 12px 28px rgba(37, 99, 235, 0.16);
-    transform: translateY(0);
-  }
-  50% {
-    box-shadow: 0 0 0 11px rgba(15, 159, 138, 0.09), 0 18px 34px rgba(37, 99, 235, 0.24);
-    transform: translateY(-5px);
-  }
-}
 .site-header { position: relative; --ink: #10141a; --blue: #2563eb; --teal: #0f9f8a; color: var(--ink); }
 @media (min-width: 681px) and (max-width: 990px) {
   .portfolio-brand { font-size: clamp(1.35rem, 3.5vw, 2.7rem); }
-  .new-projects-badge { font-size: clamp(1rem, 2.25vw, 1.8rem); }
   .nav-links { font-size: .9rem; }
   .nav-links a { padding-inline: 10px; }
 }
@@ -225,12 +191,6 @@ footer { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; justify-content: spa
     height: 8px;
   }
 
-  .new-projects-badge {
-    min-height: 38px;
-    padding: 7px 12px;
-    font-size: 0.85rem;
-  }
-
   .nav-links {
     display: grid;
     width: 100%;
@@ -245,5 +205,3 @@ footer { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; justify-content: spa
   }
 
 }
-
-@media (prefers-reduced-motion: reduce) { .new-projects-badge { animation: none; } }

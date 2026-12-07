@@ -104,7 +104,7 @@ test("home page renders the personal site", async ({ page }) => {
   await expect(page).toHaveTitle(/Nick Rezaee/);
   await expect(page.getByRole("link", { name: "Nick Rezaee home" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Software\s*Programmer/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: "New Projects" }).first()).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "New Projects", exact: true })).toHaveCount(0);
 });
 
 test("new projects page links to all interactive app concepts", async ({ page }) => {

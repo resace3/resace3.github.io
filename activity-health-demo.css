@@ -246,7 +246,6 @@
   .health-demo-page .brand-group { width: 100%; justify-content: space-between; gap: 10px; }
   .health-demo-page .brand { font-size: 1.3rem; }
   .health-demo-page .brand::before { width: 8px; height: 8px; }
-  .health-demo-page .new-projects-badge { min-height: 38px; padding: 7px 12px; font-size: 0.85rem; }
   .health-demo-page .nav-links { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .health-demo-page .nav-links a { min-height: 36px; padding: 7px 5px; font-size: 0.72rem; }
   .health-demo-shell { width: min(100% - 18px, 1180px); padding-top: 18px; }
