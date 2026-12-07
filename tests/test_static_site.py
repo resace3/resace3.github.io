@@ -126,7 +126,7 @@ def test_new_projects_decorations_and_mobile_header_stay_in_viewport():
     assert "grid-template-columns: 1fr;" in mobile_rules
     assert "grid-template-columns: repeat(3, minmax(0, 1fr));" in mobile_rules
     assert ".brand-group" in mobile_rules
-    assert ".new-projects-badge" in mobile_rules
+    assert "new-projects-badge" not in html
 
 
 def test_activity_health_project_card_needle_matches_displayed_risk():
