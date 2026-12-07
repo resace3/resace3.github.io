@@ -45,3 +45,4 @@ p { margin: .55rem 0; max-width: 74ch; }
 .records li { margin: 0 0 .68rem; padding-inline-start: .1rem; }
 .records li::marker { color: #607a95; }
 .meta { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.talk-video { display: block; width: min(100%, 35rem); height: auto; aspect-ratio: 16 / 9; margin: .65rem 0 1rem; border: 0; }
