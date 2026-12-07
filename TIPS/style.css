@@ -24,7 +24,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   padding: 0 clamp(12px, 5vw, 70px); background: #f3faffce;
   border-bottom: 1px solid var(--line); backdrop-filter: blur(18px);
 }
-.brand { display: flex; align-items: baseline; gap: .55rem; font-size: clamp(.82rem, 1.55vw, 1.05rem); font-weight: 700; line-height: 1.25; text-decoration: none; letter-spacing: -.015em; }
+.brand { display: flex; align-items: baseline; gap: .55rem; font-size: clamp(1.125rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.2; text-decoration: none; letter-spacing: -.015em; }
 .brand [aria-hidden] { color: var(--accent); }
 .progress { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; }
 .progress span { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
@@ -88,7 +88,7 @@ footer { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; justify-content: spa
 }
 
 .sticky-header { position: sticky; top: 0; z-index: 20; }
-.sticky-header .top { position: relative; height: 70px; }
+.sticky-header .top { position: relative; height: auto; min-height: 70px; padding-block: .8rem; }
 .site-header {
   position: sticky;
   top: 0;
