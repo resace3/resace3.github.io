@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 STATIC_PAGES = [
     ROOT / "index.html",
+    ROOT / "engineering.html",
     ROOT / "new-projects.html",
     ROOT / "causal-dag.html",
     ROOT / "activity-health-demo.html",
@@ -155,7 +156,6 @@ def test_page_transition_state_is_cleared_for_history_restores():
     assert 'document.body.classList.contains("page-transition-out")' in script
 
     for page_name in [
-        "engineering.html",
         "new-projects.html",
         "activity-health-demo.html",
         "business-simulation-cases.html",

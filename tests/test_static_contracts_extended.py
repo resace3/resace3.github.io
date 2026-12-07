@@ -99,12 +99,19 @@ def test_onboarding_styles_use_spotlight_dot_without_card_triangle():
     assert "onboardingClick" in css
 
 
-def test_architecture_diagram_uses_capitalized_meds_label():
-    html = (ROOT / "engineering.html").read_text(encoding="utf-8")
+def test_homepage_links_to_matching_academic_engineering_sections():
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    engineering = (ROOT / "engineering.html").read_text(encoding="utf-8")
 
-    assert ">Meds<" in html
-    assert "VA EHR" not in html
-    assert ">meds<" not in html
+    for page in (homepage, engineering):
+        assert 'href="academic.css"' in page
+
+    for section in ("experience", "skills", "projects"):
+        assert f'href="engineering.html#{section}"' in homepage
+        assert f'<section id="{section}"' in engineering
+
+    for removed in ("activity-health-demo.html", "causal-dag.html", "new-projects.html"):
+        assert f'href="{removed}"' not in homepage
 
 
 def test_static_causal_dag_advanced_controls_stay_under_closed_advanced_toggle():
